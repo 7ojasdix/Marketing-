@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Strategy & Copywriting</title>
+<meta name="description" content="Marketing strategy and copywriting — positioning, websites, product launches, content systems and scripts, written by a real person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink: #070a12;
+    --ink-2: #0c1120;
+    --ink-3: #121a2e;
+    --brass: #4f8dff;
+    --brass-light: #8fb8ff;
+    --brass-dim: #2f5aa8;
+    --paper: #eef1f7;
+    --paper-2: #e3e8f2;
+    --paper-line: #c3cde0;
+    --paper-ink: #121a2c;
+    --text: #dce3f2;
+    --text-soft: #8b96b3;
+    --text-dim: #545f7d;
+    --rule: rgba(79,141,255,0.16);
+    --serif-display: 'Fraunces', serif;
+    --serif-read: 'Source Serif 4', serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection{ background: var(--brass); color: var(--ink); }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{ max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- texture ---------- */
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index: 2;
+    opacity: 0.035; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  header.site{
+    position: fixed; top:0; left:0; right:0; z-index: 40;
+    background: linear-gradient(to bottom, rgba(13,12,10,0.92), rgba(13,12,10,0));
+    backdrop-filter: blur(2px);
+    padding: 22px 0 30px;
+    transition: background .3s ease;
+  }
+  header.site nav{
+    display:flex; align-items:center; justify-content: space-between;
+    max-width: 1160px; margin: 0 auto; padding: 0 32px;
+  }
+  .brandmark{
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+    color: var(--paper);
+  }
+  .navlinks{ display:flex; gap: 34px; }
+  .navlinks a{
+    font-size: 12.5px; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--text-soft); transition: color .25s ease;
+  }
+  .navlinks a:hover{ color: var(--brass-light); }
+  .nav-cta{
+    border: 1px solid var(--brass-dim); padding: 9px 18px; border-radius: 2px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-light);
+    transition: all .25s ease;
+  }
+  .nav-cta:hover{ background: var(--brass); color: var(--ink); border-color: var(--brass); }
+  @media(max-width: 780px){ .navlinks{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height: 100svh;
+    display:flex; flex-direction: column; justify-content: center;
+    position: relative;
+    padding: 160px 0 90px;
+    background:
+      radial-gradient(ellipse 900px 500px at 18% -10%, rgba(79,141,255,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 30%, rgba(79,141,255,0.08), transparent 55%);
+  }
+  .hero-eyebrow{
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 26px; opacity:0;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-eyebrow::before{ content:''; width: 34px; height: 1px; background: var(--brass-dim); }
+  .hero h1{
+    font-family: var(--serif-display);
+    font-weight: 400;
+    font-size: clamp(40px, 6.4vw, 84px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    max-width: 15ch;
+    margin: 0 0 30px;
+    color: var(--paper);
+    opacity:0;
+  }
+  .hero h1 em{ font-style: italic; color: var(--brass-light); font-weight: 400; }
+  .hero p.lede{
+    font-size: 18px; line-height: 1.7; color: var(--text-soft);
+    max-width: 46ch; margin: 0 0 44px;
+    opacity: 0;
+  }
+  .hero-actions{ display:flex; gap: 18px; flex-wrap: wrap; opacity:0; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding: 15px 26px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 2px; transition: all .3s ease; cursor:pointer; border: none; font-family: var(--sans);
+  }
+  .btn-primary{ background: var(--brass); color: var(--ink); font-weight: 600; }
+  .btn-primary:hover{ background: var(--brass-light); transform: translateY(-1px); }
+  .btn-ghost{ border: 1px solid rgba(220,227,242,0.18); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--brass); color: var(--brass-light); }
+
+  .hero-foot{
+    margin-top: 90px; padding-top: 28px; border-top: 1px solid var(--rule);
+    display:flex; gap: 50px; flex-wrap: wrap; opacity: 0;
+  }
+  .hero-foot .item{ font-size: 13px; color: var(--text-dim); max-width: 22ch; line-height: 1.55; }
+  .hero-foot .item b{ display:block; color: var(--paper); font-family: var(--serif-display); font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+
+  /* reveal utility */
+  .reveal{ opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 130px 0; position: relative; }
+  .section-head{ margin-bottom: 64px; max-width: 640px; }
+  .eyebrow{
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass);
+    margin-bottom: 18px; display:flex; align-items:center; gap: 12px;
+  }
+  .eyebrow::before{ content:''; width: 24px; height:1px; background: var(--brass-dim); }
+  .section-head h2{
+    font-family: var(--serif-display); font-weight: 400; font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15; color: var(--paper); margin: 0 0 20px;
+  }
+  .section-head p{ font-size: 16.5px; line-height: 1.75; color: var(--text-soft); }
+  hr.hair{ border:none; border-top: 1px solid var(--rule); margin: 0; }
+
+  /* ---------- about ---------- */
+  .about{ background: var(--ink-2); }
+  .about-grid{ display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 70px; align-items: start; }
+  .about-text p{ font-size: 17px; line-height: 1.85; color: var(--text-soft); margin: 0 0 22px; }
+  .about-text p:first-child{ font-size: 20px; color: var(--text); font-family: var(--serif-display); font-weight: 400; line-height: 1.55; }
+  .about-list{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .about-list li{
+    padding: 20px 0; border-bottom: 1px solid var(--rule);
+    display:flex; justify-content: space-between; gap: 20px; align-items:baseline;
+  }
+  .about-list li .k{ font-size: 13px; letter-spacing: 0.05em; color: var(--brass-light); font-family: var(--serif-display); font-style: italic; font-size: 17px; }
+  .about-list li .v{ font-size: 14px; color: var(--text-dim); text-align: right; max-width: 26ch; line-height: 1.6; }
+  @media(max-width: 860px){ .about-grid{ grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ---------- services ---------- */
+  .services-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .service-card{
+    background: var(--ink); padding: 40px 34px; transition: background .3s ease;
+  }
+  .service-card:hover{ background: var(--ink-3); }
+  .service-num{ font-family: var(--serif-display); font-style: italic; color: var(--brass-dim); font-size: 14px; margin-bottom: 26px; display:block; }
+  .service-card h3{ font-family: var(--serif-display); font-weight: 500; font-size: 21px; color: var(--paper); margin: 0 0 14px; }
+  .service-card p{ font-size: 14.5px; line-height: 1.7; color: var(--text-dim); margin:0; }
+  @media(max-width: 900px){ .services-grid{ grid-template-columns: 1fr 1fr; } }
+  @media(max-width: 600px){ .services-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- archive / shelf ---------- */
+  .archive{ background: var(--ink-2); }
+  .archive-tabs{ display:flex; flex-wrap: wrap; gap: 10px; margin-bottom: 46px; }
+  .tab{
+    padding: 10px 18px; font-size: 12.5px; letter-spacing: 0.05em; color: var(--text-dim);
+    border: 1px solid var(--rule); border-radius: 2px; cursor: pointer; transition: all .25s ease;
+    background: transparent; font-family: var(--sans);
+  }
+  .tab:hover{ color: var(--text); border-color: var(--brass-dim); }
+  .tab.active{ background: var(--brass); color: var(--ink); border-color: var(--brass); font-weight: 600; }
+
+  .shelf{ display: flex; flex-direction: column; }
+  .shelf-item{
+    display:grid; grid-template-columns: 90px 1fr auto; gap: 26px; align-items: center;
+    padding: 30px 6px; border-bottom: 1px solid var(--rule); cursor: pointer;
+    transition: padding-left .3s ease, background .3s ease;
+  }
+  .shelf-item:first-child{ border-top: 1px solid var(--rule); }
+  .shelf-item:hover{ padding-left: 16px; background: rgba(79,141,255,0.06); }
+  .shelf-tag{ font-family: var(--serif-display); font-style: italic; color: var(--brass); font-size: 15px; }
+  .shelf-mid h4{ font-family: var(--serif-display); font-weight: 500; font-size: 21px; color: var(--paper); margin: 0 0 8px; }
+  .shelf-mid p{ font-size: 13.5px; color: var(--text-dim); margin:0; line-height: 1.6; max-width: 60ch;}
+  .shelf-open{
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft);
+    display:flex; align-items:center; gap: 10px; white-space: nowrap;
+  }
+  .shelf-open .ring{
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule);
+    display:flex; align-items:center; justify-content:center; transition: all .3s ease;
+  }
+  .shelf-item:hover .ring{ border-color: var(--brass); background: var(--brass); color: var(--ink); transform: rotate(45deg); }
+  @media(max-width: 640px){
+    .shelf-item{ grid-template-columns: 1fr; gap: 10px; }
+    .shelf-open{ display:none; }
+  }
+
+  /* ---------- process ---------- */
+  .process-list{ counter-reset: step; }
+  .proc-row{
+    display:grid; grid-template-columns: 90px 1fr; gap: 30px; padding: 34px 0; border-bottom: 1px solid var(--rule);
+  }
+  .proc-row:first-child{ border-top: 1px solid var(--rule); }
+  .proc-num{ font-family: var(--serif-display); font-style: italic; font-size: 34px; color: var(--brass-dim); line-height: 1; }
+  .proc-row h4{ font-family: var(--serif-display); font-weight: 500; font-size: 20px; color: var(--paper); margin: 0 0 10px; }
+  .proc-row p{ font-size: 15px; color: var(--text-dim); line-height: 1.7; margin: 0; max-width: 62ch; }
+  @media(max-width: 600px){ .proc-row{ grid-template-columns: 1fr; gap: 8px; } }
+
+  /* ---------- contact ---------- */
+  .contact{ background: var(--ink-2); }
+  .contact-inner{ display:grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+  .contact h2{ font-family: var(--serif-display); font-weight: 400; font-size: clamp(32px,4.4vw,52px); color: var(--paper); line-height: 1.15; margin: 0 0 26px; }
+  .contact p{ font-size: 16.5px; color: var(--text-soft); line-height: 1.8; max-width: 46ch; }
+  .contact-card{ border: 1px solid var(--rule); padding: 40px; border-radius: 2px; }
+  .contact-row{ padding: 18px 0; border-bottom: 1px solid var(--rule); display:flex; justify-content: space-between; gap: 16px; }
+  .contact-row:last-child{ border-bottom: none; }
+  .contact-row .k{ font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+  .contact-row .v{ font-size: 15px; color: var(--brass-light); font-family: var(--serif-display); }
+  @media(max-width: 860px){ .contact-inner{ grid-template-columns: 1fr; gap: 40px; } }
+
+  footer{ padding: 44px 0; border-top: 1px solid var(--rule); }
+  .footer-inner{ display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 16px; }
+  footer .fbrand{ font-family: var(--serif-display); font-style: italic; color: var(--text-dim); font-size: 14px; }
+  footer .fnote{ font-size: 12px; color: var(--text-dim); letter-spacing: 0.03em; }
+
+  /* ---------- reader overlay ---------- */
+  .reader-overlay{
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(4,6,12,0.72);
+    display:flex; align-items: flex-end; justify-content:center;
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+  }
+  .reader-overlay.open{ opacity: 1; pointer-events: all; }
+  .reader-panel{
+    width: 100%; max-width: 880px; height: 92svh; background: var(--paper);
+    border-radius: 10px 10px 0 0; overflow: hidden; display:flex; flex-direction: column;
+    transform: translateY(3%); transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 -20px 80px rgba(0,0,0,0.5);
+  }
+  .reader-overlay.open .reader-panel{ transform: translateY(0); }
+  .reader-top{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 20px 34px; border-bottom: 1px solid var(--paper-line);
+    background: var(--paper-2); flex-shrink: 0;
+  }
+  .reader-top .meta{ display:flex; flex-direction: column; gap: 3px; }
+  .reader-top .meta .cat{ font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-dim); }
+  .reader-top .meta .ttl{ font-family: var(--serif-display); font-weight: 500; font-size: 17px; color: var(--paper-ink); }
+  .reader-close{
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--paper-line);
+    background: transparent; color: var(--paper-ink); cursor: pointer; font-size: 18px;
+    display:flex; align-items:center; justify-content:center; transition: all .25s ease; flex-shrink:0;
+  }
+  .reader-close:hover{ background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+  .reader-body{ overflow-y: auto; padding: 56px clamp(24px,7vw,90px) 120px; }
+  .reader-body .doc{ max-width: 640px; margin: 0 auto; font-family: var(--serif-read); color: var(--paper-ink); }
+  .doc .doc-kicker{ font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass-dim); margin-bottom: 14px; }
+  .doc h1{ font-family: var(--serif-display); font-weight: 400; font-size: clamp(28px,4vw,40px); line-height: 1.18; margin: 0 0 6px; }
+  .doc .doc-sub{ font-family: var(--sans); font-size: 14px; color: #4a5470; margin-bottom: 40px; }
+  .doc h2.sec{ font-family: var(--serif-display); font-weight: 500; font-style: italic; font-size: 22px; margin: 52px 0 18px; color: #1f2c47; border-top: 1px solid var(--paper-line); padding-top: 30px; }
+  .doc h2.sec:first-of-type{ border-top: none; padding-top: 0; margin-top: 38px; }
+  .doc h3{ font-family: var(--sans); font-weight: 600; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brass-dim); margin: 30px 0 10px; }
+  .doc p{ font-size: 17px; line-height: 1.85; margin: 0 0 20px; }
+  .doc ul, .doc ol{ margin: 0 0 22px; padding-left: 22px; }
+  .doc li{ font-size: 16.5px; line-height: 1.8; margin-bottom: 10px; }
+  .doc blockquote{
+    font-style: italic; font-size: 19px; line-height: 1.6; color: #1f2c47;
+    border-left: 2px solid var(--brass-dim); padding-left: 22px; margin: 30px 0;
+  }
+  .doc .signoff{ margin-top: 30px; font-style: italic; }
+  .doc .divider{ border:none; border-top: 1px dashed var(--paper-line); margin: 44px 0; }
+  .doc table{ width:100%; border-collapse: collapse; margin: 0 0 26px; font-size: 14.5px; }
+  .doc table th, .doc table td{ text-align: left; padding: 12px 14px; border: 1px solid var(--paper-line); vertical-align: top; }
+  .doc table th{ font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brass-dim); background: var(--paper-2); }
+  .doc .email-block{ border: 1px solid var(--paper-line); border-radius: 6px; padding: 30px 34px; margin: 0 0 34px; background: #f5f7fb; }
+  .doc .email-block .em-head{ font-family: var(--sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brass-dim); margin-bottom: 4px; }
+  .doc .email-block .em-subj{ font-family: var(--serif-display); font-weight: 500; font-size: 19px; margin-bottom: 20px; color: var(--paper-ink); }
+  .doc .beat{ display:grid; grid-template-columns: 90px 1fr; gap: 16px; margin-bottom: 18px; }
+  .doc .beat .tc{ font-family: var(--sans); font-size: 12px; color: var(--brass-dim); padding-top: 3px; }
+  .doc .beat .tx p{ margin: 0 0 6px; }
+  .doc .beat .tx .vo{ font-style: italic; }
+  .end-of-sample{
+    margin-top: 60px; padding: 26px 30px; border: 1px dashed var(--paper-line); border-radius: 6px;
+    font-family: var(--sans); font-size: 13px; color: #4a5470; text-align: center; line-height: 1.7;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .reveal{ opacity: 1; transform: none; }
+  }
+
+  :focus-visible{ outline: 2px solid var(--brass); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site">
+  <nav>
+    <a href="#top" class="brandmark">Marketing Strategy &amp; Copywriting</a>
+    <div class="navlinks">
+      <a href="#approach">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#archive">Samples</a>
+      <a href="#process">Process</a>
+    </div>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-eyebrow reveal">Strategy &amp; Copy, One Person, No Middlemen</div>
+    <h1 class="reveal">Words that get a business <em>chosen</em>, not just seen.</h1>
+    <p class="lede reveal">I plan the positioning and write the words for businesses that are tired of sounding like everyone else in their category — strategy, websites, launches, and the emails and content that keep people coming back.</p>
+    <div class="hero-actions reveal">
+      <a href="#archive" class="btn btn-primary">Read the samples</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+    <div class="hero-foot reveal">
+      <div class="item"><b>One writer</b>Every project is planned and written by the same person you talk to. Nothing gets handed off.</div>
+      <div class="item"><b>Built to be used</b>Copy that's meant to be shipped the same week, not filed away as inspiration.</div>
+      <div class="item"><b>Plain language</b>No jargon, no recycled frameworks — writing that sounds like it came from inside the business, not an agency.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT / APPROACH -->
+  <section class="about" id="approach">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Most marketing writing is trying to sound impressive. Mine is trying to sound true.</p>
+          <p>I work with small and growing businesses — studios, clinics, coaches, product founders — who know their craft but haven't figured out how to talk about it in a way that actually moves someone from curious to booked.</p>
+          <p>That usually means starting one step earlier than copy: figuring out who you're actually talking to, what's genuinely different about how you work, and where the story is getting lost between what you do and what your website says you do. Then writing the words — for the page, the launch, the inbox, the reel — so they carry that same honesty all the way through.</p>
+          <p>Nothing here is templated. Every project starts by understanding the business first and writing second, which is slower, but it's the only version that still sounds like you a year later.</p>
+        </div>
+        <ul class="about-list reveal">
+          <li><span class="k">How I work</span><span class="v">Directly with you, start to finish — no account managers, no hand-offs</span></li>
+          <li><span class="k">What I write</span><span class="v">Strategy, websites, product launches, email, and content systems</span></li>
+          <li><span class="k">Who it's for</span><span class="v">Studios, clinics, coaches, and small product businesses ready to sound like themselves</span></li>
+          <li><span class="k">Where I'm based</span><span class="v">Lucknow, India — working with clients wherever they are</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">What I Do</div>
+        <h2>Six ways to fix the gap between good work and how it's talked about.</h2>
+        <p>Most projects start with one of these and pull in a second once we're a few conversations in. You don't need to know exactly which one you need yet — that's usually the first thing we figure out together.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="service-num">Strategy</span>
+          <h3>Brand &amp; growth strategy</h3>
+          <p>An honest read on where the business stands, who it should actually be talking to, and what to do about it in the next 30 days — not a 60-page deck that never gets opened.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">Web</span>
+          <h3>Website copy</h3>
+          <p>Every section a site needs, written to sound like a real business instead of a template — homepage, about, offerings, FAQ, and the small lines that do more work than people expect.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">Launch</span>
+          <h3>Sales &amp; product copy</h3>
+          <p>Pages and launch sequences for a course, program, or digital product — written to move someone from browsing to deciding, without sounding like a pitch.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">Content</span>
+          <h3>Content systems</h3>
+          <p>A week or a month of post ideas, grouped by what each one is actually for, so a page has direction instead of a stream of unrelated ideas.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">Video</span>
+          <h3>Reel &amp; video scripts</h3>
+          <p>Scripts timed and shot-noted well enough that you, a friend, or a hired videographer can pick them up and film without anything explained twice.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">Email</span>
+          <h3>Email sequences</h3>
+          <p>Welcome sequences and newsletters that build trust in the order a stranger actually needs it — not a discount blast on day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE / SAMPLES -->
+  <section class="archive" id="archive">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Read In Full</div>
+        <h2>Nine samples, read here — no download required.</h2>
+        <p>These are written for example businesses, so you can read complete, real pieces of work rather than a scrubbed-down portfolio blurb. Everything below is unedited from the original — open one to read it the way a client would.</p>
+      </div>
+
+      <div class="archive-tabs reveal" id="tabs"></div>
+      <div class="shelf reveal" id="shelf"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">How A Project Runs</div>
+        <h2>Four steps, in this order, every time.</h2>
+        <p>This part actually is a sequence — each step depends on the one before it, which is why it's laid out as one.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="proc-row">
+          <div class="proc-num">01</div>
+          <div><h4>A conversation about the business</h4><p>Before any writing, I want to understand what you actually do, who it's for, and where the current words are falling short. Fifteen honest minutes tells me more than a brief ever does.</p></div>
+        </div>
+        <div class="proc-row">
+          <div class="proc-num">02</div>
+          <div><h4>A scope, in plain terms</h4><p>What's being written, how it's structured, and when it's delivered — agreed before anything starts, so there's no ambiguity about what you're getting.</p></div>
+        </div>
+        <div class="proc-row">
+          <div class="proc-num">03</div>
+          <div><h4>A first draft, close to final</h4><p>I write in your voice from the first pass, not a generic placeholder draft that needs three rounds to sound like you. You'll usually recognize the business in it immediately.</p></div>
+        </div>
+        <div class="proc-row">
+          <div class="proc-num">04</div>
+          <div><h4>One round of revision, then it's yours</h4><p>A single structured round to sharpen anything that isn't quite right, then final files, ready to hand to a developer, post, or send.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div class="reveal">
+          <h2>Tell me what you're building — I'll tell you honestly if I'm the right fit.</h2>
+          <p>No forms to fill out, no discovery-call funnel. Send a message with what you need written and a bit about the business, and I'll reply with next steps or a straight "not the right fit" if that's the truth.</p>
+        </div>
+        <div class="contact-card reveal">
+          <div class="contact-row"><span class="k">Email</span><span class="v">hello@yourdomain.com</span></div>
+          <div class="contact-row"><span class="k">WhatsApp</span><span class="v">Add your number</span></div>
+          <div class="contact-row"><span class="k">Based in</span><span class="v">Lucknow, India</span></div>
+          <div class="contact-row"><span class="k">Working hours</span><span class="v">Mon – Sat, IST</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="fbrand">Marketing Strategy &amp; Copywriting</span>
+    <span class="fnote">Sample work shown for fictional businesses, written to demonstrate range — not real clients.</span>
+  </div>
+</footer>
+
+<!-- READER OVERLAY -->
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-panel">
+    <div class="reader-top">
+      <div class="meta">
+        <span class="cat" id="readerCat">Category</span>
+        <span class="ttl" id="readerTitle">Title</span>
+      </div>
+      <button class="reader-close" id="readerClose" aria-label="Close">✕</button>
+    </div>
+    <div class="reader-body"><div class="doc" id="readerBody"></div></div>
+  </div>
+</div>
+
+<script>
+/* ---------------- scroll reveal ---------------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el=>io.observe(el));
+
+/* hero load-in sequence */
+window.addEventListener('DOMContentLoaded', ()=>{
+  const heroEls = document.querySelectorAll('.hero .reveal');
+  heroEls.forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'), 160 + i*160);
+  });
+});
+
+/* ---------------- documents data ---------------- */
+const DOCS = [
+{
+  id:'strategy', tag:'01', category:'Strategy', title:'Brand & Growth Strategy',
+  blurb:'A 30-day read on positioning, audience, and the highest-leverage next moves for a wellness studio.',
+  docTitle:'Where the studio stands, and how to grow it from here', docSub:'Sample — Brand & Growth Strategy · Written for a wellness studio',
+  body:`
+    <h2 class="sec">Where you stand right now</h2>
+    <p>Before talking about where this is going, it's worth being honest about where it's starting from. This is the part most agencies skip because it's less flattering than jumping straight to "growth hacks." We'd rather start here.</p>
+    <h3>What's working</h3>
+    <p>The studio already has the hardest thing to fake — a genuinely calm, well-designed physical space and a small group of members who talk about it like it's part of their identity, not just a gym membership. That word-of-mouth loyalty is rare, and it's currently the studio's biggest unpaid marketing channel.</p>
+    <h3>What's holding growth back</h3>
+    <p>The online presence doesn't yet reflect the in-studio experience. Posts are inconsistent, the website reads like a class schedule rather than an introduction to the studio's philosophy, and there's no clear next step for someone who's curious but not ready to book. Right now, interest has nowhere to go.</p>
+    <h3>The real opportunity</h3>
+    <p>Boutique wellness studios in this category are being searched for constantly, but most competitors are either purely transactional (discount-driven) or purely aesthetic (pretty photos, no substance). This studio can own the middle ground: genuinely welcoming to beginners while still feeling premium.</p>
+
+    <h2 class="sec">Brand positioning</h2>
+    <p>Right now, if you asked ten people who've walked past the studio what makes it different from the one two blocks over, most couldn't answer. That's not a content problem — it's a positioning problem, and it needs solving before a single new post goes up.</p>
+    <p>The studio's marketing currently speaks to people who are already comfortable in a wellness space. But its actual strength — patient instructors, small class sizes, a no-judgment first-timer experience — speaks directly to people who are intimidated by fitness spaces in general. That audience is larger, more loyal once converted, and currently being ignored.</p>
+    <blockquote>"The studio that meets you exactly where you are, not where a fitness influencer thinks you should be."</blockquote>
+    <p>Every piece of copy, every reel, every class description should reinforce that single idea before it reinforces anything else. Photography shifts from posed to real mid-effort moments. Captions stop assuming fitness fluency. The website's first line speaks to hesitation, not achievement.</p>
+
+    <h2 class="sec">Who you're actually talking to</h2>
+    <p><b>Primary — the curious beginner.</b> Late 20s to mid-40s. Has thought about joining for months. Follows wellness accounts but has never booked because she's worried about being the only beginner in the room. Responds to warmth, specificity, and proof that beginners are genuinely welcome — not just told they are.</p>
+    <p><b>Secondary — the lapsed member.</b> Used to be consistent, life got busy, hasn't been back in months, and feels a quiet guilt about it rather than active disinterest. Doesn't need to be sold on the studio again — needs a low-pressure reason to walk back in without it feeling like a big re-commitment.</p>
+    <p>Neither is moved by discounts. Both are moved by feeling seen. That single insight should shape tone across every channel.</p>
+
+    <h2 class="sec">The competitive landscape</h2>
+    <table>
+      <tr><th>Type</th><th>What they're doing</th><th>Where the gap is</th></tr>
+      <tr><td>The discount studio</td><td>Constant promo pricing, high churn</td><td>No loyalty, no brand — pure price competition.</td></tr>
+      <tr><td>The aesthetic studio</td><td>Beautiful feed, minimal substance</td><td>Looks impressive, converts poorly.</td></tr>
+      <tr><td>The legacy studio</td><td>Strong local reputation, dated marketing</td><td>Loyal older client base but invisible under 35 online.</td></tr>
+      <tr><td>The franchise gym</td><td>Big budget, generic messaging</td><td>Can't compete on intimacy or personality.</td></tr>
+    </table>
+    <p>The honest takeaway: this studio isn't losing to better competitors. It's losing to invisibility. Fixing visibility and positioning together closes most of the gap without needing to out-spend anyone.</p>
+
+    <h2 class="sec">Content &amp; channel strategy</h2>
+    <p><b>Instagram — the trust builder.</b> Where the curious beginner does her research before ever stepping inside. Real class footage, instructor personality, first-timer testimonials, short educational reels that lower the intimidation factor.</p>
+    <p><b>Email — the re-engagement engine.</b> A short, warm monthly note — not a sales blast — keeps the studio top of mind without pressure. Underused industry-wide, which makes it an easy win.</p>
+    <p>TikTok and paid ads are tempting but premature — both need volume and consistency the studio isn't set up to sustain yet. Better to win two channels completely before spreading thin across four.</p>
+
+    <h2 class="sec">The growth roadmap</h2>
+    <table>
+      <tr><th>Phase</th><th>Timeline</th><th>Focus</th></tr>
+      <tr><td>Foundation</td><td>Weeks 1–2</td><td>Fix positioning, bio, website first line, and the missing low-commitment offer.</td></tr>
+      <tr><td>Momentum</td><td>Weeks 3–6</td><td>Consistent content on the two chosen channels, built around the curious beginner.</td></tr>
+      <tr><td>Re-engagement</td><td>Weeks 5–8</td><td>Launch the monthly email touchpoint to reactivate lapsed members.</td></tr>
+      <tr><td>Compounding</td><td>Month 3 on</td><td>Word-of-mouth and organic reach begin compounding on consistent presence.</td></tr>
+    </table>
+    <p>Growth here is a slope, not a spike — and that's exactly what makes it durable.</p>
+
+    <h2 class="sec">Your first 30 days</h2>
+    <ul>
+      <li>Week 1 — Rewrite the Instagram bio and website hero line around the new positioning.</li>
+      <li>Week 1 — Create the low-commitment first-class offer and pin it everywhere visible.</li>
+      <li>Week 2 — Publish the first three pieces of content built around the curious beginner.</li>
+      <li>Week 3 — Send the first re-engagement email to lapsed members.</li>
+      <li>Week 4 — Review what performed, double down, drop what didn't.</li>
+    </ul>
+    <div class="end-of-sample">This is a sample of the strategy document you'd receive for your own business — built around your real numbers and audience, not a template with names swapped in.</div>
+  `
+},
+{
+  id:'website', tag:'02', category:'Website', title:'Website Copy',
+  blurb:'Full homepage-to-footer copy for a wellness studio, written to be handed straight to a developer.',
+  docTitle:'Full website copy, written to sound like a real place', docSub:'Sample — Website Copy · Written for a wellness studio',
+  body:`
+    <h2 class="sec">Homepage hero</h2>
+    <p><b>Headline —</b> You don't need to be flexible. You just need to show up.</p>
+    <p><b>Subheadline —</b> A small, unhurried space for people who've been thinking about starting for a while now. No experience required. No judgment either.</p>
+    <p><b>Primary button —</b> Book Your First Class — $15 &nbsp; <b>Secondary link —</b> See a class from the inside →</p>
+
+    <h2 class="sec">About</h2>
+    <h3>Why we built it this way</h3>
+    <p>This studio started with a simple frustration: most studios are built for people who are already comfortable. The mirrors, the language, the pace — all of it quietly assumes you've done this before. We didn't think that was fair, so we built the opposite kind of place.</p>
+    <p>Every class is capped small on purpose. Every instructor is trained to notice the person in the back row, not just the one in front. And every first-timer gets treated like exactly that — a first-timer, not a project.</p>
+    <blockquote>"We built the studio we wish existed when we were too intimidated to walk into one."</blockquote>
+
+    <h2 class="sec">Classes &amp; offerings</h2>
+    <ul>
+      <li><b>Gentle Flow</b> — the best place to start. Slow, guided, and genuinely beginner-paced.</li>
+      <li><b>Reformer Pilates</b> — low-impact, full-body, more approachable than it looks. Small classes mean real hands-on correction.</li>
+      <li><b>Restorative &amp; Breathwork</b> — for the days your body needs less and your mind needs more.</li>
+      <li><b>Strength &amp; Sculpt</b> — for members ready to build. Still small-group, still coached.</li>
+    </ul>
+    <p>Not sure where to start? Every new member gets a free 10-minute call with an instructor before their first class.</p>
+
+    <h2 class="sec">What members say</h2>
+    <blockquote>"I put off joining for almost a year because I was scared of being the only beginner. I was, on my first day. Nobody made me feel like it." — Priya, member since 2024</blockquote>
+    <blockquote>"The instructors actually remember your name and your bad knee. That's the whole reason I stayed." — Rohan, member since 2023</blockquote>
+
+    <h2 class="sec">Common questions</h2>
+    <h3>I've never done this before — is that a problem?</h3>
+    <p>It's actually the reason most people join. Every class is designed to work for a first-timer and a regular in the same room, at the same time.</p>
+    <h3>What if I can't keep up?</h3>
+    <p>There's no "keeping up" here. Every movement has an easier option shown alongside it, and instructors check in quietly, not publicly.</p>
+    <h3>Can I cancel or reschedule?</h3>
+    <p>Up to two hours before class, no questions asked, through the same link you booked with.</p>
+
+    <h2 class="sec">Closing &amp; footer</h2>
+    <p><b>Heading —</b> The only hard part is walking in the first time. We've had that door held open for a lot of people who felt exactly like you do right now.</p>
+    <p><b>Footer —</b> A small studio built for the person who hasn't started yet. Classes daily · First class $15 · Questions answered honestly, always.</p>
+    <div class="end-of-sample">This is a sample of the website copy you'd receive for your own business — written around your brand, your voice, and what you actually offer.</div>
+  `
+},
+{
+  id:'product', tag:'03', category:'Launch', title:'Digital Product Sales Copy',
+  blurb:'A full sales page for a made-up 21-day program, written to move a hesitant reader to a decision.',
+  docTitle:'Sales copy written to sell the product, not describe it', docSub:'Sample — Digital Product Copy · A 21-day movement program',
+  body:`
+    <h2 class="sec">Headline &amp; hook</h2>
+    <p>You don't need more willpower. You need a plan that doesn't assume you have any.</p>
+    <p>A guided at-home movement and mindset program for people who've started over more times than they'd like to admit, and are ready for the version that actually sticks.</p>
+
+    <h2 class="sec">Naming the real frustration</h2>
+    <p>You've probably done this before. Bought the plan, downloaded the app, told yourself Monday was the day. It usually lasted about eleven days.</p>
+    <p>That's not a discipline problem. It's a design problem — most programs are built for people who already have momentum, not for the version of you trying to build it from zero, again, quietly, without an audience cheering you on.</p>
+    <blockquote>"The plan didn't fail because you're inconsistent. It failed because it was never built for a real, busy, tired week."</blockquote>
+
+    <h2 class="sec">What it actually is</h2>
+    <p>Twenty-one days. Fifteen to twenty-five minutes a day. No equipment, no gym, no perfect morning routine required. Just a sequence built around one idea: the plan has to survive a bad week, not just a good one.</p>
+    <ul>
+      <li><b>Week 1</b> — rebuild the habit, not the body. Short sessions, low pressure, designed to make showing up easy again.</li>
+      <li><b>Week 2</b> — add intensity without adding pressure. Slightly longer sessions, still forgiving of a missed day.</li>
+      <li><b>Week 3</b> — make it yours. A framework for continuing past day 21 without needing another program to buy.</li>
+    </ul>
+
+    <h2 class="sec">What changes by day 21</h2>
+    <p><b>You stop dreading the restart</b> — because this one's built to bend around your week instead of demanding you bend around it.</p>
+    <p><b>You build real, boring consistency</b> — not a 40-day streak that ends in burnout, a habit quiet enough to actually last.</p>
+    <p><b>You get your evenings back</b> — twenty minutes, done, no guilt trailing you through the rest of the day.</p>
+
+    <h2 class="sec">What people say after 21 days</h2>
+    <blockquote>"I've bought four programs in the last two years and finished exactly zero of them. I finished this one." — Neha, day 21 graduate</blockquote>
+    <blockquote>"Nothing about it felt like punishment. That's the whole reason it worked." — Karan, day 21 graduate</blockquote>
+
+    <h2 class="sec">What's included</h2>
+    <table>
+      <tr><th>Included</th><th>Detail</th></tr>
+      <tr><td>21-day guided program</td><td>Printable PDF + daily structure</td></tr>
+      <tr><td>Bonus: Bad Day Protocol</td><td>A 5-minute fallback session for the days you can't do the full one</td></tr>
+      <tr><td>Bonus: Beyond Day 21</td><td>How to keep going without buying another program</td></tr>
+    </table>
+    <p><b>The guarantee —</b> If you do the first seven days and it isn't working for your actual life, not the imaginary version of it, we'll refund it. No form to fill out, just a message.</p>
+    <p>You don't need day one to be perfect. You need it to be honest. This is built for that version of you — start there.</p>
+    <div class="end-of-sample">This is a sample of the sales copy you'd receive for your own digital product — built around what you're actually selling, not a generic template.</div>
+  `
+},
+{
+  id:'content', tag:'04', category:'Content', title:'7-Day Content Plan',
+  blurb:'A full week of reels, carousels, and stories, grouped by what each post is actually for.',
+  docTitle:'A week of post ideas grouped by purpose', docSub:'Sample — Content System · A 7-day plan for a wellness studio',
+  body:`
+    <h2 class="sec">The four content pillars</h2>
+    <p>Before the day-by-day plan, every post in this system is built to serve one of four jobs. If a post idea doesn't fit one of these, it doesn't make the cut — that's what keeps the feed from feeling scattered.</p>
+    <ul>
+      <li><b>Reassurance</b> — content that lowers the intimidation factor for someone who hasn't booked yet.</li>
+      <li><b>Proof</b> — real testimonials, real class moments, evidence over claims.</li>
+      <li><b>Personality</b> — instructor voices, studio culture, the reason people stay, not just start.</li>
+      <li><b>Invitation</b> — a clear, low-pressure next step, never a hard sell.</li>
+    </ul>
+
+    <h2 class="sec">Day 1 — Monday · Reassurance</h2>
+    <p><b>Reel —</b> "3 things nobody tells you before your first class." Quick, warm, text-over-b-roll reel busting the top three fears first-timers have. Closes on: "Now you know. See you Wednesday?"</p>
+    <p><b>Story —</b> Poll sticker: "First class jitters — relatable or not really?" Builds light engagement, resurfaces the reel.</p>
+
+    <h2 class="sec">Day 2 — Tuesday · Proof</h2>
+    <p><b>Carousel —</b> "Real messages from real first-timers." A 5-slide carousel of screenshotted (with permission) member texts about their first class nerves and how it actually went.</p>
+    <p><b>Quick post —</b> A full class mid-session, caption: "Tuesday, 6pm, every seat taken by someone who almost didn't come."</p>
+
+    <h2 class="sec">Day 3 — Wednesday · Personality</h2>
+    <p><b>Reel —</b> Instructor takeover — "A day in my class." Handheld, unpolished, instructor narrating their own class day.</p>
+    <p><b>Story —</b> Q&amp;A sticker: "Ask [instructor] anything." Direct, personal, builds trust before booking ever comes up.</p>
+
+    <h2 class="sec">Day 4 — Thursday · Invitation</h2>
+    <p><b>Quick post —</b> The soft offer. Simple graphic: "First class, $15, zero pressure." No urgency language, no countdown — invitation, not a push.</p>
+    <p><b>Story —</b> Countdown sticker to the weekend's beginner-friendly class, framed as a gentle nudge, not a deadline.</p>
+
+    <h2 class="sec">Days 5–7 — Fri, Sat, Sun</h2>
+    <p><b>Friday — Proof.</b> Carousel: "Before you / three weeks in" style member reflections, written not visual.</p>
+    <p><b>Saturday — Reassurance.</b> Reel: instructor answering the one question first-timers ask most — "what if I can't keep up?" — direct to camera, unscripted.</p>
+    <p><b>Sunday — Personality.</b> Quick post: behind-the-scenes studio setup shot, caption about the week ahead. Low-effort, high-warmth, closes the week on a human note.</p>
+    <div class="end-of-sample">This is the 7-day version. A 30-day version follows the same idea in more depth, mapped across the full month.</div>
+  `
+},
+{
+  id:'scripts', tag:'05', category:'Video', title:'Reel & Video Scripts',
+  blurb:'A 35-second reel script and a 2-minute explainer, timed and shot-noted, ready to film.',
+  docTitle:'Scripts made to be filmed, not just read', docSub:'Sample — Reel &amp; Video Scripts · Ready-to-film format',
+  body:`
+    <h2 class="sec">Reel script — "3 things nobody tells you before your first class"</h2>
+    <p><i>Runtime ~35 seconds · Tone: warm, direct, a little funny</i></p>
+    <div class="beat"><div class="tc">0:00–0:04</div><div class="tx"><p>Visual: Instructor walks into frame, phone held at arm's length, studio behind her.</p><p class="vo">VO: "Nobody tells you these three things before your first class. So I will."</p></div></div>
+    <div class="beat"><div class="tc">0:04–0:13</div><div class="tx"><p>Visual: Text card "1." over b-roll of a beginner mid-class, smiling.</p><p class="vo">VO: "One — you will not be the only beginner in the room. I promise. There's usually three of you."</p></div></div>
+    <div class="beat"><div class="tc">0:13–0:22</div><div class="tx"><p>Visual: Text card "2." over b-roll of instructor adjusting a student's form gently.</p><p class="vo">VO: "Two — nobody's watching you. Everyone's too busy trying not to fall over themselves."</p></div></div>
+    <div class="beat"><div class="tc">0:22–0:30</div><div class="tx"><p>Visual: Text card "3." over b-roll of post-class group laughing.</p><p class="vo">VO: "Three — you'll probably want to come back. That's the part that surprises people most."</p></div></div>
+    <div class="beat"><div class="tc">0:30–0:35</div><div class="tx"><p>Visual: Back to instructor, direct to camera, studio door in frame.</p><p class="vo">VO: "First class is $15. Link's in the bio. See you Wednesday."</p></div></div>
+
+    <h3>Notes on the structure</h3>
+    <p>The hook doesn't sell — it promises information. "Nobody tells you" is curiosity-driven, not pitch-driven, so it survives the first two seconds of scroll. Each beat is a fear, named and defused in one breath. The CTA is placed last and kept small — by the time it lands, the reel's already done the convincing.</p>
+
+    <h2 class="sec">Explainer video — "What actually happens in your first class"</h2>
+    <p><i>Runtime ~2 minutes · Tone: calm, walk-through, first-person guide</i></p>
+    <div class="beat"><div class="tc">0:00–0:10</div><div class="tx"><p>Visual: Exterior shot of studio entrance, morning light.</p><p class="vo">VO: "If you've been putting off your first class because you don't know what to expect — here's exactly what happens, start to finish."</p></div></div>
+    <div class="beat"><div class="tc">0:10–0:30</div><div class="tx"><p>Visual: Front desk, instructor greeting a first-timer by name.</p><p class="vo">VO: "You'll be greeted at the door, not handed a form. We already know you're new."</p></div></div>
+    <div class="beat"><div class="tc">0:30–0:55</div><div class="tx"><p>Visual: Studio floor, mats being set up, instructor checking in individually.</p><p class="vo">VO: "You'll get set up before class starts, not during it. Every movement has an easier option shown right alongside it."</p></div></div>
+    <div class="beat"><div class="tc">0:55–1:20</div><div class="tx"><p>Visual: Mid-class footage, mixed skill levels, warm lighting.</p><p class="vo">VO: "Class runs about fifty minutes. Instructors check in quietly, one-on-one."</p></div></div>
+    <div class="beat"><div class="tc">1:20–1:45</div><div class="tx"><p>Visual: Post-class, students chatting, relaxed energy.</p><p class="vo">VO: "Afterward, nobody rushes you out. That's usually the moment it stops feeling like a workout."</p></div></div>
+    <div class="beat"><div class="tc">1:45–2:00</div><div class="tx"><p>Visual: Instructor, direct to camera.</p><p class="vo">VO: "That's the whole first class. First one's $15 — we'd love to have you."</p></div></div>
+    <div class="end-of-sample">Delivered shot-noted and timed, so whoever's filming can pick it up and shoot without anything explained twice.</div>
+  `
+},
+{
+  id:'landing', tag:'06', category:'Landing Page', title:'Landing Page Copy',
+  blurb:'A conversion-focused clinic landing page — symptoms, causes, process, and objections handled in order.',
+  docTitle:'Lasting relief from lower back pain', docSub:'Sample — Landing Page Copy · A physiotherapy clinic',
+  body:`
+    <p class="doc-sub" style="margin-bottom:6px">Get your normal life back</p>
+    <p>A personalized diagnosis and treatment plan to help you move freely, sleep pain-free, and stay that way.</p>
+    <p><b>Book An Appointment</b> &nbsp;·&nbsp; <b>WhatsApp Us</b> &nbsp;·&nbsp; <b>Call Now</b></p>
+
+    <h2 class="sec">Is lower back pain getting in the way of your day?</h2>
+    <ul>
+      <li>Struggling to get out of bed in the morning?</li>
+      <li>Finding it hard to sit for long stretches or drive comfortably?</li>
+      <li>Feeling pain shoot into your buttock or leg?</li>
+      <li>Getting "stuck" and unable to move easily from a chair?</li>
+      <li>Finding it difficult to bend, walk, or lift things?</li>
+      <li>Living with a constant dull ache or sudden sharp pain?</li>
+      <li>Losing sleep because the pain won't let up?</li>
+    </ul>
+
+    <h2 class="sec">What's causing your pain?</h2>
+    <ul>
+      <li>Muscle or ligament strain from lifting heavy objects or sudden movements</li>
+      <li>Prolonged sitting with poor posture</li>
+      <li>Spinal arthritis, sciatica, or sports injuries</li>
+      <li>Slipped disc or age-related degeneration</li>
+    </ul>
+
+    <h2 class="sec">How we diagnose the problem</h2>
+    <ul>
+      <li>Detailed medical history review</li>
+      <li>Thorough physical examination</li>
+      <li>Posture and movement assessment</li>
+      <li>Imaging (X-ray/MRI) only when clinically necessary</li>
+      <li>A treatment plan personalized to your body and lifestyle</li>
+    </ul>
+
+    <h2 class="sec">Why choose us?</h2>
+    <ul>
+      <li>Experienced orthopedic and physiotherapy team</li>
+      <li>Modern rehabilitation techniques</li>
+      <li>Evidence-based treatment protocols</li>
+      <li>Individualized recovery plans with transparent communication</li>
+    </ul>
+
+    <h2 class="sec">Frequently asked questions</h2>
+    <ul>
+      <li>Can lower back pain heal without surgery?</li>
+      <li>How many physiotherapy sessions will I need?</li>
+      <li>Is it safe to exercise with back pain?</li>
+      <li>When should I get an MRI?</li>
+      <li>How long does recovery usually take?</li>
+    </ul>
+    <p>Don't let back pain run your life. Take the first step toward lasting relief.</p>
+    <div class="end-of-sample">This is a sample landing page structure — symptoms, causes, process, credibility, and objections, in the order a worried reader actually needs them.</div>
+  `
+},
+{
+  id:'welcome-clinic', tag:'07', category:'Email', title:'Welcome Sequence — Clinic',
+  blurb:'A 5-part welcome sequence for a pain and movement clinic, from first email to soft pitch.',
+  docTitle:'5-part welcome email sequence', docSub:'Sample — Email Sequence · A pain &amp; movement clinic',
+  body:`
+    <div class="email-block">
+      <div class="em-head">Email 1 · Sent immediately</div>
+      <div class="em-subj">Welcome — plus the one thing most people get backwards</div>
+      <p>Welcome — and thank you for trusting us enough to hit "sign up." We know that's not nothing. If you're dealing with pain, you've probably already been let down by an appointment that felt rushed, or advice that didn't quite fit your body.</p>
+      <p>So first thing's first: here's your guide. Read it when you have five quiet minutes.</p>
+      <p>One quick favor: add this email address to your contacts so our tips don't land in spam.</p>
+      <p>Here's what we believe: movement is medicine. Not "push through the pain" movement — the right movement, at the right time, in the right way.</p>
+      <p>Before you go — what's the #1 physical limitation you're dealing with right now? Just hit reply and tell me. I read every response.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 2 · 1 day later</div>
+      <div class="em-subj">The appointment that changed how I practice</div>
+      <p>For years, I watched the same story play out. A patient comes in with real, limiting pain. They get seven minutes with a provider, walk out with a prescription and a vague "let's see how it goes." The root cause? Rarely touched.</p>
+      <p>Pain is information. It's your body telling you something isn't moving, loading, or healing the way it should. Masking it doesn't answer the question — it just postpones it.</p>
+      <p>So we built something different: real time with a real practitioner, a plan built around your body, and education so you understand why — not just what to do.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 3 · 1–2 days later</div>
+      <div class="em-subj">Myth: "rest is best" — here's the truth</div>
+      <p>Myth: "if it hurts, rest it completely until it stops." It sounds logical. It's also, in most cases, not true — and it might be quietly making things worse.</p>
+      <p>Total rest beyond the first day or two of an acute injury can lead to stiffness, weakness in supporting muscles, and a fear of movement that becomes its own limitation.</p>
+      <p>Something safe to try today: lie on your back, knees bent, feet flat. Gently rock your knees side to side for 60 seconds, breathing normally. This isn't a fix — it's a small signal to your nervous system that this area is safe to move.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 4 · 1–2 days later</div>
+      <div class="em-subj">"I didn't think I'd ever do this again"</div>
+      <p>She came to us after two years of knee pain. She'd stopped playing on the floor with her grandkids because getting back up hurt too much. "I feel like I'm 80," she told us, "and I'm only 58."</p>
+      <p>We didn't start with her knee — we started with how she moved. Twelve weeks in, she got down on the floor to play with her grandson, and got back up without thinking about it. She messaged us that day: "I didn't even notice I did it until after."</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 5 · 1 day later</div>
+      <div class="em-subj">What's your pain waiting for?</div>
+      <p>Pain rarely fixes itself with time alone. It often just quietly gets managed around — until one day the limitations feel normal. We don't want that for you.</p>
+      <p>You don't need a diagnosis, a referral, or a perfect explanation of what's wrong. You just need one conversation with someone who will actually listen. No obligation. No hard sell. Just clarity.</p>
+    </div>
+    <div class="end-of-sample">Sequence notes: Email 1's open question can be routed to a shared inbox for personal replies — a major trust-builder if done consistently.</div>
+  `
+},
+{
+  id:'welcome-fitness', tag:'08', category:'Email', title:'Welcome Sequence — Coaching', 
+  blurb:'A 5-part welcome sequence for a fitness coaching brand, from myth-busting to a direct invitation.',
+  docTitle:'5-part welcome email sequence', docSub:'Sample — Email Sequence · A fitness coaching brand',
+  body:`
+    <div class="email-block">
+      <div class="em-head">Email 1 · Sent immediately</div>
+      <div class="em-subj">Fitness isn't supposed to feel like a second job</div>
+      <p>Welcome — here's the guide you signed up for. Grab it, use it, reply if anything's unclear. A real person reads these.</p>
+      <p>I'm not going to send you generic "10 tips" content. You've read enough of that, and it doesn't work. Here's what I actually believe: fitness shouldn't feel like a second job. You need something that fits into the life you already have — and still gets you real results.</p>
+      <p>One ask: reply and tell me — what's the #1 thing holding you back from your fitness goals right now?</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 2 · Next day</div>
+      <div class="em-subj">The "no carbs" lie (and who profits from it)</div>
+      <p>Most of the fitness industry doesn't want you to succeed — not really. An industry built on quick fixes needs you to keep coming back.</p>
+      <p>Let's break down one myth: "you have to cut carbs to lose fat." Fat loss comes down to a sustained calorie deficit, not the presence or absence of one macronutrient. Carbs fuel your workouts and protect muscle mass. The people who keep fat off long-term built a way of eating they can actually sustain.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 3 · 1–2 days later</div>
+      <div class="em-subj">The 80/20 rule that changed how I coach</div>
+      <p>80% of the time, eat foods that support your goals. 20% of the time, eat whatever you genuinely want — no guilt, no "cheat day" spiral.</p>
+      <p>Why it works: perfection isn't sustainable, but 80% consistency is. Most people fail not from lack of willpower, but from trying to be 100% "good" and burning out in three weeks.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 4 · 1–2 days later</div>
+      <div class="em-subj">"I didn't think this would work for someone like me"</div>
+      <p>He worked 50+ hours a week and just wanted to stop feeling exhausted by 3pm. "I don't have two hours a day for the gym," he said. Fair — I hear it from almost everyone.</p>
+      <p>We built a 3-day training plan around his actual travel schedule, used the same 80/20 approach, and focused on one habit at a time. The real transformation: sleeping better, energy left over for his kids, confidence on vacation for the first time in years.</p>
+    </div>
+    <div class="email-block">
+      <div class="em-head">Email 5 · 1 day later</div>
+      <div class="em-subj">Let's talk (this isn't a sales call, I promise)</div>
+      <p>"This all makes sense... but will it actually work for me?" I get it. That's why I offer a free 20-minute strategy call, not a sales pitch — we talk about your goals, and I'll tell you honestly if coaching's the right fit, even if it isn't.</p>
+      <p>I intentionally take on a small number of clients so I can actually give people the attention they need.</p>
+    </div>
+    <div class="end-of-sample">Implementation note: swap in a real client story with actual numbers in Email 4 — specificity is what makes it believable.</div>
+  `
+},
+{
+  id:'newsletter', tag:'09', category:'Email', title:'Retention Newsletter',
+  blurb:'A single standalone email tackling weekend overeating — for an existing list, not a new signup.',
+  docTitle:'The weekend overeating fix', docSub:'Sample — Newsletter Email · A retention &amp; nurture send',
+  body:`
+    <div class="email-block">
+      <div class="em-head">Subject</div>
+      <div class="em-subj">The weekend math nobody talks about</div>
+      <p>Quick question: does your week ever look like this? Monday through Friday, you're locked in. Then Saturday hits — "just this weekend" turns into brunch, then drinks, then Sunday leftovers. By Monday you're standing in front of the mirror thinking, "what's even the point?"</p>
+      <p>Here's the truth: you don't have a weekend problem. You have an all-or-nothing problem. "Weekday you" is disciplined. "Weekend you" is treated like a stranger who's never seen a vegetable. That split is the whole problem.</p>
+      <h3>What actually works instead</h3>
+      <ul>
+        <li><b>Stop "saving up" hunger for the weekend.</b> If you under-eat all week to "bank" calories for Saturday, you're setting yourself up to overeat. Your body doesn't do math like that — it does damage control.</li>
+        <li><b>Pick your one thing.</b> Instead of trying to be "good" the entire weekend, pick one meal you actually care about and let the rest be normal, not extreme in either direction.</li>
+        <li><b>The 80% rule beats the 100% rule.</b> Aiming for perfect makes one bad meal feel like a total collapse. Aiming for mostly on track means one indulgent meal is just a meal.</li>
+      </ul>
+      <p>Most people don't need more willpower. They need a better framework — one that doesn't fall apart the second real life shows up.</p>
+      <p>If you're tired of the swing between "on track" and "starting over," reply and just say "weekend" — I'll send over the details, no pressure, no pitch-fest.</p>
+    </div>
+    <div class="end-of-sample">This kind of send is built for an existing list — not a welcome sequence, but a reason to open the next email too.</div>
+  `
+}
+];
+
+const CATEGORIES = ['All', ...Array.from(new Set(DOCS.map(d=>d.category)))];
+let activeCat = 'All';
+
+function renderTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  CATEGORIES.forEach(cat=>{
+    const b = document.createElement('button');
+    b.className = 'tab' + (cat===activeCat ? ' active':'');
+    b.textContent = cat;
+    b.addEventListener('click', ()=>{ activeCat = cat; renderTabs(); renderShelf(); });
+    tabs.appendChild(b);
+  });
+}
+
+function renderShelf(){
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = '';
+  const list = activeCat==='All' ? DOCS : DOCS.filter(d=>d.category===activeCat);
+  list.forEach(doc=>{
+    const row = document.createElement('div');
+    row.className = 'shelf-item';
+    row.tabIndex = 0;
+    row.setAttribute('role','button');
+    row.innerHTML = `
+      <span class="shelf-tag">${doc.tag}</span>
+      <div class="shelf-mid">
+        <h4>${doc.title}</h4>
+        <p>${doc.blurb}</p>
+      </div>
+      <span class="shelf-open">Read <span class="ring">→</span></span>
+    `;
+    row.addEventListener('click', ()=>openReader(doc));
+    row.addEventListener('keypress', (e)=>{ if(e.key==='Enter') openReader(doc); });
+    shelf.appendChild(row);
+  });
+}
+
+/* ---------------- reader overlay ---------------- */
+const overlay = document.getElementById('readerOverlay');
+const readerBody = document.getElementById('readerBody');
+const readerCat = document.getElementById('readerCat');
+const readerTitle = document.getElementById('readerTitle');
+
+function openReader(doc){
+  readerCat.textContent = doc.category;
+  readerTitle.textContent = doc.title;
+  readerBody.innerHTML = `
+    <div class="doc-kicker">Sample ${doc.tag} — ${doc.category}</div>
+    <h1>${doc.docTitle}</h1>
+    <div class="doc-sub">${doc.docSub}</div>
+    ${doc.body}
+  `;
+  overlay.classList.add('open');
+  readerBody.parentElement.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function closeReader(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('readerClose').addEventListener('click', closeReader);
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeReader(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeReader(); });
+
+renderTabs();
+renderShelf();
+</script>
+
+</body>
+</html>
